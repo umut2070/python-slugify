@@ -53,3 +53,16 @@ GREEK = add_uppercase_char(_GREEK)
 
 # Pre translations
 PRE_TRANSLATIONS = CYRILLIC + GERMAN + GREEK
+
+# Common symbols spelled out as English words. Opt-in: pass as
+# `replacements=ENGLISH_SYMBOLS`; it is not part of PRE_TRANSLATIONS.
+# The surrounding spaces keep each word separate ("50%" -> "50-percent").
+# "&amp;" comes before "&" so an escaped ampersand is replaced only once.
+# Decode other HTML entities (e.g. "&lt;") before using this list.
+ENGLISH_SYMBOLS = [
+    ('&amp;', ' and '),
+    ('&', ' and '),
+    ('%', ' percent '),
+    ('@', ' at '),
+    ('+', ' plus '),
+]
